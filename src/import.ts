@@ -29,7 +29,7 @@ export interface ImportResult {
     /** Documents written (or that would be written on a dry run). */
     documents: number;
     /** Documents that could not be written. */
-    errors: { path: string; message: string }[];
+    errors: Array<{ path: string; message: string }>;
 }
 
 /** Throws when `data` is not something produced by firebase-firestore-export. */
