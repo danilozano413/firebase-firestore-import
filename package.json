@@ -52,7 +52,7 @@
     },
     "homepage": "https://github.com/danilozano413/firebase-firestore-import#readme",
     "dependencies": {
-        "firebase-firestore-export": "github:danilozano413/firebase-firestore-export"
+        "firebase-firestore-export": "^2.0.0"
     },
     "peerDependencies": {
         "firebase-admin": ">=12"
