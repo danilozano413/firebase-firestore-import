@@ -3,14 +3,24 @@ import { test } from 'node:test';
 import { assertFirestoreExport, importFirestore } from '../dist/index.js';
 
 const file = (collections) => ({
-    meta: { format: 'firebase-firestore-export', version: 1, projectId: 'demo-test', databaseId: '(default)', exportedAt: '', documents: 0 },
+    meta: {
+        format: 'firebase-firestore-export',
+        version: 1,
+        projectId: 'demo-test',
+        databaseId: '(default)',
+        exportedAt: '',
+        documents: 0
+    },
     collections
 });
 
 test('rejects files that are not exports', () => {
     assert.throws(() => assertFirestoreExport({}), /Not a firebase-firestore-export file/);
     assert.throws(() => assertFirestoreExport({ users: [] }), /Not a firebase-firestore-export file/);
-    assert.throws(() => assertFirestoreExport({ ...file({}), meta: { ...file({}).meta, version: 99 } }), /Unsupported export version/);
+    assert.throws(
+        () => assertFirestoreExport({ ...file({}), meta: { ...file({}).meta, version: 99 } }),
+        /Unsupported export version/
+    );
     assert.doesNotThrow(() => assertFirestoreExport(file({})));
 });
 

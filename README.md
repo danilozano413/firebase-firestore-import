@@ -42,17 +42,17 @@ console.log(result.documents, result.errors);
 await importFirestore(data, { app, collections: ['users'] });
 ```
 
-| Option | Default | Description |
-| --- | --- | --- |
-| `app` | | An initialized firebase-admin app. Overrides `projectId` and `credentials` |
-| `projectId` | from credentials | Firebase project id |
-| `credentials` | ADC | Path to a service account JSON file |
-| `databaseId` | `(default)` | Firestore database id |
-| `collections` | everything in the file | Collection paths (keys of the file) to import |
-| `subcollections` | `true` | Import subcollections |
-| `merge` | `false` | Merge with existing documents instead of overwriting them |
-| `dryRun` | `false` | Validate and count without writing |
-| `onDocument` | | Callback with the path of each document queued for writing |
+| Option           | Default                | Description                                                                |
+| ---------------- | ---------------------- | -------------------------------------------------------------------------- |
+| `app`            |                        | An initialized firebase-admin app. Overrides `projectId` and `credentials` |
+| `projectId`      | from credentials       | Firebase project id                                                        |
+| `credentials`    | ADC                    | Path to a service account JSON file                                        |
+| `databaseId`     | `(default)`            | Firestore database id                                                      |
+| `collections`    | everything in the file | Collection paths (keys of the file) to import                              |
+| `subcollections` | `true`                 | Import subcollections                                                      |
+| `merge`          | `false`                | Merge with existing documents instead of overwriting them                  |
+| `dryRun`         | `false`                | Validate and count without writing                                         |
+| `onDocument`     |                        | Callback with the path of each document queued for writing                 |
 
 ## Behaviour
 
@@ -64,13 +64,13 @@ await importFirestore(data, { app, collections: ['users'] });
 
 These packages are designed to work together:
 
-| Package | What it does |
-| --- | --- |
-| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export) | Export Authentication users to JSON |
-| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup) | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
-| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON |
-| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`) |
-| [firebase-backup](https://github.com/danilozano413/firebase-backup) | Full project backup and restore (uses all of the above) |
+| Package                                                                                 | What it does                                                                                |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [firebase-auth-export](https://github.com/danilozano413/firebase-auth-export)           | Export Authentication users to JSON                                                         |
+| [firebase-auth-backup](https://github.com/danilozano413/firebase-auth-backup)           | Timestamped Authentication backups with retention and restore (uses `firebase-auth-export`) |
+| [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export) | Export Cloud Firestore to type-preserving JSON                                              |
+| [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) | Import that JSON back into Cloud Firestore (uses `firebase-firestore-export`)               |
+| [firebase-backup](https://github.com/danilozano413/firebase-backup)                     | Full project backup and restore (uses all of the above)                                     |
 
 ## Authentication
 
