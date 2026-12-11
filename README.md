@@ -7,7 +7,7 @@ Import a JSON file created by [firebase-firestore-export](https://github.com/dan
 Requires Node.js 22.23+ and `firebase-admin` 12+ (peer dependency).
 
 ```bash
-npm install github:danilozano413/firebase-firestore-import firebase-admin
+npm install firebase-firestore-import firebase-admin
 ```
 
 ## CLI
